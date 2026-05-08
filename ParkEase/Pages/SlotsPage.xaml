@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkEase.Pages.SlotsPage"
+             Title="Parking Slots"
+             BackgroundColor="#1a1a2e">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Header -->
+            <Label Text="🅿️ Manage Parking Slots"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <!-- Add Slot Form -->
+            <Border BackgroundColor="#16213e"
+                    Stroke="#0f3460"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Add New Slot"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                    <Label Text="Slot Number" TextColor="#a0a0b0"/>
+                    <Entry x:Name="SlotNumberEntry"
+                           Placeholder="e.g. A1, B2"
+                           PlaceholderColor="#606070"
+                           TextColor="White"
+                           BackgroundColor="#0f3460"/>
+
+                    <Label Text="Floor" TextColor="#a0a0b0"/>
+                    <Entry x:Name="FloorEntry"
+                           Placeholder="e.g. Ground, Floor 1"
+                           PlaceholderColor="#606070"
+                           TextColor="White"
+                           BackgroundColor="#0f3460"/>
+
+                    <Button Text="Add Slot"
+                            Clicked="OnAddSlotClicked"
+                            BackgroundColor="#4ecca3"
+                            TextColor="#1a1a2e"
+                            FontAttributes="Bold"
+                            HeightRequest="45"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Slots List Header -->
+            <Label Text="All Slots"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   FontSize="16"/>
+
+            <!-- Slots List Column Headers -->
+            <Grid ColumnDefinitions="*,*,*"
+                  Padding="15,5">
+                <Label Grid.Column="0"
+                       Text="Slot No"
+                       TextColor="#4ecca3"
+                       FontAttributes="Bold"
+                       FontSize="13"/>
+                <Label Grid.Column="1"
+                       Text="Floor"
+                       TextColor="#4ecca3"
+                       FontAttributes="Bold"
+                       FontSize="13"/>
+                <Label Grid.Column="2"
+                       Text="Status"
+                       TextColor="#4ecca3"
+                       FontAttributes="Bold"
+                       FontSize="13"/>
+            </Grid>
+
+            <CollectionView x:Name="SlotsCollection"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#16213e"
+                                Stroke="#0f3460"
+                                Padding="15"
+                                Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8"/>
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,*,*">
+                                <Label Grid.Column="0"
+                                       Text="{Binding SlotNumber}"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="14"/>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Floor}"
+                                       TextColor="#a0a0b0"
+                                       FontSize="14"/>
+                                <Label Grid.Column="2"
+                                       Text="{Binding Status}"
+                                       TextColor="#4ecca3"
+                                       FontSize="14"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Back Button -->
+            <Button Text="← Back to Dashboard"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="#0f3460"
+                    TextColor="White"
+                    HeightRequest="45"
+                    Margin="0,0,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

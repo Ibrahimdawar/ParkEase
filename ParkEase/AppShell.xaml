@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:ParkEase.Pages"
+       x:Class="ParkEase.AppShell"
+       FlyoutBehavior="Disabled"
+       BackgroundColor="#0d1b2a">
+
+	<Shell.Resources>
+		<ResourceDictionary>
+			<Style TargetType="Shell" ApplyToDerivedTypes="True">
+				<Setter Property="Shell.BackgroundColor" Value="#0d1b2a"/>
+				<Setter Property="Shell.ForegroundColor" Value="White"/>
+				<Setter Property="Shell.TitleColor" Value="White"/>
+			</Style>
+		</ResourceDictionary>
+	</Shell.Resources>
+
+	<ShellContent Route="LoginPage"
+                  ContentTemplate="{DataTemplate pages:LoginPage}"/>
+
+	<ShellContent Route="DashboardPage"
+                  ContentTemplate="{DataTemplate pages:DashboardPage}"/>
+
+	<ShellContent Route="SlotsPage"
+                  ContentTemplate="{DataTemplate pages:SlotsPage}"/>
+
+	<ShellContent Route="VehicleEntryPage"
+                  ContentTemplate="{DataTemplate pages:VehicleEntryPage}"/>
+
+	<ShellContent Route="VehicleExitPage"
+                  ContentTemplate="{DataTemplate pages:VehicleExitPage}"/>
+
+	<ShellContent Route="FeeCalculatorPage"
+                  ContentTemplate="{DataTemplate pages:FeeCalculatorPage}"/>
+
+	<ShellContent Route="HistoryPage"
+                  ContentTemplate="{DataTemplate pages:HistoryPage}"/>
+
+</Shell>

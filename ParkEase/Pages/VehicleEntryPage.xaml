@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkEase.Pages.VehicleEntryPage"
+             Title="Vehicle Entry"
+             BackgroundColor="#1a1a2e">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="15">
+
+			<!-- Header -->
+			<Label Text="🚘 Vehicle Entry"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+			<!-- Entry Form -->
+			<Border BackgroundColor="#16213e"
+                    Stroke="#0f3460"
+                    Padding="20">
+				<Border.StrokeShape>
+					<RoundRectangle CornerRadius="12"/>
+				</Border.StrokeShape>
+
+				<VerticalStackLayout Spacing="10">
+
+					<Label Text="Vehicle Number"
+                           TextColor="#a0a0b0"/>
+					<Entry x:Name="VehicleNoEntry"
+                           Placeholder="e.g. ABC-123"
+                           PlaceholderColor="#606070"
+                           TextColor="White"
+                           BackgroundColor="#0f3460"/>
+
+					<Label Text="Owner Name"
+                           TextColor="#a0a0b0"/>
+					<Entry x:Name="OwnerEntry"
+                           Placeholder="Enter owner name"
+                           PlaceholderColor="#606070"
+                           TextColor="White"
+                           BackgroundColor="#0f3460"/>
+
+					<Label Text="Select Parking Slot"
+                           TextColor="#a0a0b0"/>
+					<Picker x:Name="SlotPicker"
+                            Title="Choose a slot"
+                            TextColor="White"
+                            BackgroundColor="#0f3460"
+                            TitleColor="#606070"/>
+
+					<Label Text="Entry Time"
+                           TextColor="#a0a0b0"/>
+					<Label x:Name="EntryTimeLabel"
+                           TextColor="#4ecca3"
+                           FontAttributes="Bold"/>
+
+					<Button Text="Register Vehicle Entry"
+                            Clicked="OnEntryClicked"
+                            BackgroundColor="#4ecca3"
+                            TextColor="#1a1a2e"
+                            FontAttributes="Bold"
+                            HeightRequest="50"
+                            Margin="0,10,0,0"/>
+
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Back Button -->
+			<Button Text="← Back to Dashboard"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="#0f3460"
+                    TextColor="White"
+                    HeightRequest="45"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

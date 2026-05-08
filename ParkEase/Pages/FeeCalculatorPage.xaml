@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkEase.Pages.FeeCalculatorPage"
+             Title="Fee Calculator"
+             BackgroundColor="#1a1a2e">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="15">
+
+			<!-- Header -->
+			<Label Text="💰 Fee Calculator"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+			<!-- Fee Rates Card -->
+			<Border BackgroundColor="#16213e"
+                    Stroke="#0f3460"
+                    Padding="20">
+				<Border.StrokeShape>
+					<RoundRectangle CornerRadius="12"/>
+				</Border.StrokeShape>
+
+				<VerticalStackLayout Spacing="10">
+
+					<Label Text="Fee Rates"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+					<Grid ColumnDefinitions="*,*" RowSpacing="8">
+						<Label Grid.Column="0"
+                               Text="Per Hour:"
+                               TextColor="#a0a0b0"/>
+						<Label Grid.Column="1"
+                               Text="PKR 100"
+                               TextColor="#4ecca3"
+                               FontAttributes="Bold"/>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,*" RowSpacing="8">
+						<Label Grid.Column="0"
+                               Text="Per Day (24hrs):"
+                               TextColor="#a0a0b0"/>
+						<Label Grid.Column="1"
+                               Text="PKR 1000"
+                               TextColor="#4ecca3"
+                               FontAttributes="Bold"/>
+					</Grid>
+
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Calculator Card -->
+			<Border BackgroundColor="#16213e"
+                    Stroke="#0f3460"
+                    Padding="20">
+				<Border.StrokeShape>
+					<RoundRectangle CornerRadius="12"/>
+				</Border.StrokeShape>
+
+				<VerticalStackLayout Spacing="10">
+
+					<Label Text="Calculate Fee"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+					<Label Text="Select Type"
+                           TextColor="#a0a0b0"/>
+					<Picker x:Name="FeeTypePicker"
+                            Title="Choose fee type"
+                            TextColor="White"
+                            BackgroundColor="#0f3460"
+                            TitleColor="#606070"
+                            SelectedIndexChanged="OnFeeTypeChanged">
+						<Picker.Items>
+							<x:String>Hourly</x:String>
+							<x:String>Daily</x:String>
+						</Picker.Items>
+					</Picker>
+
+					<Label x:Name="DurationLabel"
+                           Text="Number of Hours"
+                           TextColor="#a0a0b0"/>
+					<Entry x:Name="DurationEntry"
+                           Placeholder="Enter duration"
+                           PlaceholderColor="#606070"
+                           TextColor="White"
+                           BackgroundColor="#0f3460"
+                           Keyboard="Numeric"/>
+
+					<Button Text="Calculate"
+                            Clicked="OnCalculateClicked"
+                            BackgroundColor="#4ecca3"
+                            TextColor="#1a1a2e"
+                            FontAttributes="Bold"
+                            HeightRequest="45"/>
+
+					<!-- Result -->
+					<Border x:Name="ResultCard"
+                            BackgroundColor="#0f3460"
+                            Stroke="#4ecca3"
+                            Padding="20"
+                            IsVisible="False">
+						<Border.StrokeShape>
+							<RoundRectangle CornerRadius="8"/>
+						</Border.StrokeShape>
+						<VerticalStackLayout>
+							<Label Text="Total Fee"
+                                   TextColor="#a0a0b0"
+                                   HorizontalOptions="Center"/>
+							<Label x:Name="ResultLabel"
+                                   Text="PKR 0"
+                                   TextColor="#f5a623"
+                                   FontSize="32"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+						</VerticalStackLayout>
+					</Border>
+
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Back Button -->
+			<Button Text="← Back to Dashboard"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="#0f3460"
+                    TextColor="White"
+                    HeightRequest="45"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

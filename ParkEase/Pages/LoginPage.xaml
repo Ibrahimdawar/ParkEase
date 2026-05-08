@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkEase.Pages.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#0F172A">
+
+	<Grid>
+		<!-- Background gradient effect -->
+		<BoxView BackgroundColor="#1E3A5F"
+                 Opacity="0.3"
+                 VerticalOptions="Start"
+                 HeightRequest="300"/>
+
+		<ScrollView>
+			<VerticalStackLayout Padding="30"
+                                 Spacing="0"
+                                 VerticalOptions="Center"
+                                 MinimumHeightRequest="600">
+
+				<!-- Logo -->
+				<VerticalStackLayout HorizontalOptions="Center"
+                                     Spacing="8"
+                                     Margin="0,60,0,40">
+					<Border BackgroundColor="#3B82F6"
+                            HeightRequest="80"
+                            WidthRequest="80"
+                            HorizontalOptions="Center">
+						<Border.StrokeShape>
+							<RoundRectangle CornerRadius="20"/>
+						</Border.StrokeShape>
+						<Label Text="P"
+                               TextColor="White"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+					</Border>
+					<Label Text="ParkEase"
+                           TextColor="White"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+					<Label Text="Smart Parking Management"
+                           TextColor="#64748B"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+				</VerticalStackLayout>
+
+				<!-- Login Card -->
+				<Border BackgroundColor="#1E293B"
+                        Stroke="#334155"
+                        StrokeThickness="1"
+                        Padding="30">
+					<Border.StrokeShape>
+						<RoundRectangle CornerRadius="20"/>
+					</Border.StrokeShape>
+
+					<VerticalStackLayout Spacing="20">
+
+						<Label Text="Welcome Back"
+                               TextColor="White"
+                               FontSize="22"
+                               FontAttributes="Bold"/>
+						<Label Text="Sign in to your account"
+                               TextColor="#64748B"
+                               FontSize="13"
+                               Margin="0,-15,0,0"/>
+
+						<!-- Username -->
+						<VerticalStackLayout Spacing="8">
+							<Label Text="Username"
+                                   TextColor="#94A3B8"
+                                   FontSize="13"
+                                   FontAttributes="Bold"/>
+							<Border BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    StrokeThickness="1"
+                                    Padding="15,0">
+								<Border.StrokeShape>
+									<RoundRectangle CornerRadius="10"/>
+								</Border.StrokeShape>
+								<Entry x:Name="UsernameEntry"
+                                       Placeholder="Enter your username"
+                                       PlaceholderColor="#475569"
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="50"/>
+							</Border>
+						</VerticalStackLayout>
+
+						<!-- Password -->
+						<VerticalStackLayout Spacing="8">
+							<Label Text="Password"
+                                   TextColor="#94A3B8"
+                                   FontSize="13"
+                                   FontAttributes="Bold"/>
+							<Border BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    StrokeThickness="1"
+                                    Padding="15,0">
+								<Border.StrokeShape>
+									<RoundRectangle CornerRadius="10"/>
+								</Border.StrokeShape>
+								<Entry x:Name="PasswordEntry"
+                                       Placeholder="Enter your password"
+                                       PlaceholderColor="#475569"
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"
+                                       IsPassword="True"
+                                       HeightRequest="50"/>
+							</Border>
+						</VerticalStackLayout>
+
+						<!-- Error -->
+						<Label x:Name="ErrorLabel"
+                               Text=""
+                               TextColor="#EF4444"
+                               FontSize="13"
+                               HorizontalOptions="Center"/>
+
+						<!-- Login Button -->
+						<Border BackgroundColor="#3B82F6"
+                                Padding="0"
+                                Margin="0,5,0,0">
+							<Border.StrokeShape>
+								<RoundRectangle CornerRadius="12"/>
+							</Border.StrokeShape>
+							<Button Text="Sign In"
+                                    Clicked="OnLoginClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="White"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    HeightRequest="54"/>
+						</Border>
+
+						<!-- Default credentials hint -->
+						<Border BackgroundColor="#0F172A"
+                                Stroke="#1E3A5F"
+                                Padding="15">
+							<Border.StrokeShape>
+								<RoundRectangle CornerRadius="8"/>
+							</Border.StrokeShape>
+							<VerticalStackLayout Spacing="3">
+								<Label Text="Default Login:"
+                                       TextColor="#64748B"
+                                       FontSize="11"
+                                       FontAttributes="Bold"/>
+								<Label Text="Username: admin"
+                                       TextColor="#64748B"
+                                       FontSize="11"/>
+								<Label Text="Password: admin123"
+                                       TextColor="#64748B"
+                                       FontSize="11"/>
+							</VerticalStackLayout>
+						</Border>
+
+					</VerticalStackLayout>
+				</Border>
+
+			</VerticalStackLayout>
+		</ScrollView>
+	</Grid>
+
+</ContentPage>
